@@ -14212,3 +14212,25 @@ span.small.ms-1 {
   letter-spacing: 1px;
 }
 /*# sourceMappingURL=style.css.map */
+
+.dashboard_single_file {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.dashboard_single_file a {
+    background: red;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.dashboard_single_file .file_buttons a.view_file {
+    background: green;
+    color: white;
+}
+
+.dashboard_single_file .file_buttons a.download_file {
+    background: #009effdb;
+    color: white;
+}

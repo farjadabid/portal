@@ -48,9 +48,9 @@
             <tbody>
                 <? foreach ($bookingData as $key => $val) : ?>
                     <tr>
-                        <td><?= $val['customer_name'] ?></td>
+                        <td><?= $val['booking_name'] ?></td>
                         <td><?= $val['booking_hotel_name'] ?></td>                        
-                        <td><?= $val['booking_checkin_date'] ?></td>
+                        <td><?= $val['booking_start_date'] ?></td>
                         <td><?= $val['booking_checkout_date'] ?></td>
                         <td><a href="<?= base_url('admin/booking/add/' . $val['booking_id']) ?>" class="btn btn-sm btn-primary" target="_blank">Edit</a></td>
                     </tr>

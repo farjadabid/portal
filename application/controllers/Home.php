@@ -19,35 +19,14 @@ class Home extends MY_Controller
 
         if ($this->userid > 0) {
 
-            // $data['customerData'] = $this->model_customer->find_all_active();
-            $param03['where']['customer_service_status'] = 1;
-            $data['customerData'] = $this->model_customer->find_all_active($param03);
-
-            usort($data['customerData'], function ($a, $b) {
-                $dateA = strtotime($a['customer_start_date']);
-                $dateB = strtotime($b['customer_start_date']);
-                return $dateA - $dateB;
-            });
-
-            $data['uploadsData'] = $this->model_upload->find_all_active();
-            $data['uploadCategory'] = $this->model_upload->find_all_active();
-
-            $param['where']['upload_category_id'] = 1;
-            $data['clientVoucherVisas'] = $this->model_upload->find_all_active($param);
-
-            $param01['where']['upload_category_id'] = 2;
-            $data['flightDocuments'] = $this->model_upload->find_all_active($param01);
-
-            $param02['where']['upload_category_id'] = 3;
-            // $param02['CONCAT']['upload_customer_id'] = $data['customerData']['customer_id'];
-            $data['clientDocumentsPassportsEtc'] = $this->model_upload->find_all_active($param02);
-
             // debug($data['customerData'], 1);
 
-            $this->load_view("index", $data);
+            redirect(g('base_url') . 'dashboard');
         } else {
-            redirect(g('base_url') . '404');
+            redirect(g('base_url') . 'login');
         }
+
+        $this->load_view("index", $data);
     }
 
     public function all_customer()

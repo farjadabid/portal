@@ -2,7 +2,6 @@
 // echo 'Current PHP version: ' . phpversion();die;
 // echo "Hello from Apache!";
 
-
 /*
  *---------------------------------------------------------------
  * APPLICATION ENVIRONMENT

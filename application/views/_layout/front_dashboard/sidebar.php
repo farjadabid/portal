@@ -20,7 +20,7 @@
 <div class="sidebar sidebar-dark sidebar-fixed" id="sidebar">
       <div class="sidebar-brand d-none d-md-flex">
         <a href="<?=base_url()?>">
-          <img class="sidebar-brand-full logo_filter" width="100" style="padding:5px 0" alt="<?=$title?>" src="<?= base_url().$logo['logo_image_path'].$logo['logo_image']?>">
+          <!-- <img class="sidebar-brand-full logo_filter" width="100" style="padding:5px 0" alt="<?=$title?>" src="<?= base_url().$logo['logo_image_path'].$logo['logo_image']?>"> -->
           <!-- <use xlink:href="<?= base_url()?>assets/front_assets/front_dashboard/brand/coreui.svg#full"></use> -->
         </a>
         <a href="<?=base_url()?>">
@@ -38,10 +38,10 @@
             </svg> Website</a>
         </li>
 
-        <li class="nav-item"><a class="nav-link" href="<?=base_url()?>dashboard/customer">
+        <li class="nav-item"><a class="nav-link" href="<?=base_url()?>dashboard/booking">
             <svg class="nav-icon">
               <use xlink:href="<?= base_url()?>assets/front_assets/front_dashboard/vendors/@coreui/icons/svg/free.svg#cil-user"></use>
-            </svg> Customers</a>
+            </svg> Bookings</a>
         </li>
 
         <!-- <li class="nav-title">Class Settings</li>

@@ -60,25 +60,38 @@ class Home extends MY_Controller {
 
         $this->register_plugins(array('fullcalendar2'));
 
-		$data['customerData'] = $this->model_customer->find_all_active();
-
+		$data['signupData'] = $this->model_signup->find_all_active();
 
         $data['bookingData'] = $this->model_booking->find_all_active();
-        $customerData = $this->model_customer->find_all_active();
+        $signupData = $this->model_signup->find_all_active();
 
-        usort($data['bookingData'], function ($a, $b) {
-            return strtotime($a['booking_checkin_date']) - strtotime($b['booking_checkin_date']);
-        });
+        // debug($data['bookingData'], 1);
 
-        $customers = [];
+        // usort($data['bookingData'], function ($a, $b) {
+        //     return strtotime($a['booking_checkin_date']) - strtotime($b['booking_checkin_date']);
+        // });
 
-        foreach ($customerData as $customer) {
-            $customers[$customer['customer_id']] = $customer['customer_name'];
+        $signups = [];
+
+        foreach ($signupData as $signup) {
+            $signup[$signup['signup_id']] = $signup['signup_fullname'];
         }
 
         foreach ($data['bookingData'] as &$booking) {
-            $booking['customer_name'] = $customers[$booking['booking_customer_id']] ?? '';
+            $booking['signup_fullname'] = $signups[$booking['booking_signup_type_id']] ?? '';
         }
+
+        // $param['where']['customer_unique_id'] = $slug;
+        // $data['customerData'] = $this->model_customer->find_one($param);
+
+        $paramUploads['where']['upload_booking_id'] = $data['bookingData']['booking_id'];
+        $data['uploadData'] = $this->model_upload->find_all_active($paramUploads);
+
+        // $data['loginData'] = $this->model_user->find_all_active();
+            // $data['meta_dat']['title'] = 'Brand | TC';
+        // $data['meta_dat']['title'] = $data['customerData']['customer_name'];
+
+            // debug($data['uploadData'],1);
 
         unset($booking);
 
@@ -225,29 +238,29 @@ class Home extends MY_Controller {
 
 	}
 
-	public function search_customers()
-{
-    // Remove layout dependencies since this won't load a full view
-    $keyword = trim($this->input->post('search'));
+    public function search_customers()
+    {
+        // Remove layout dependencies since this won't load a full view
+        $keyword = trim($this->input->post('search'));
 
-    if (!empty($keyword)) {
-        $customers = $this->model_customer->search_by_name($keyword);
+        if (!empty($keyword)) {
+            $customers = $this->model_customer->search_by_name($keyword);
 
-        // Optional: Limit fields to prevent unnecessary data exposure
-        $result = [];
-        foreach ($customers as $customer) {
-            $result[] = [
-                'customer_name' => $customer['customer_name'],
-                'customer_id' => $customer['customer_id'],
-                'customer_unique_id' => $customer['customer_unique_id']
-            ];
+            // Optional: Limit fields to prevent unnecessary data exposure
+            $result = [];
+            foreach ($customers as $customer) {
+                $result[] = [
+                    'customer_name' => $customer['customer_name'],
+                    'customer_id' => $customer['customer_id'],
+                    'customer_unique_id' => $customer['customer_unique_id']
+                ];
+            }
+
+            echo json_encode($result);
+        } else {
+            echo json_encode([]); // Return empty array for empty input
         }
-
-        echo json_encode($result);
-    } else {
-        echo json_encode([]); // Return empty array for empty input
     }
-}
 
 	
 

@@ -21,16 +21,16 @@
                         </div>
                         <div class="avatar-preview">
 
-                           
-                            <?if($userdata['signup_logo_image']){?>
+
+                            <? if ($userdata['signup_logo_image']) { ?>
                                 <div id="imagePreview"
-                                style="background-image: url('<?= get_image($userdata['signup_logo_image_path'], $userdata['signup_logo_image']) ?>');">
-                            </div>
-                <?}else{?>
-                    <div id="imagePreview"
-                                style="background-image: url('<?= base_url()?>assets/front_assets/images/noprofileimage.png');">
-                            </div>
-              <?}?>
+                                    style="background-image: url('<?= get_image($userdata['signup_logo_image_path'], $userdata['signup_logo_image']) ?>');">
+                                </div>
+                            <? } else { ?>
+                                <div id="imagePreview"
+                                    style="background-image: url('<?= base_url() ?>assets/front_assets/images/noprofileimage.png');">
+                                </div>
+                            <? } ?>
                         </div>
                     </div>
                 </div>
@@ -137,9 +137,9 @@
 </div>
 
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         //UPDATE GENERAL INFO FORM
-        $('#changeInfo').submit(function (e) {
+        $('#changeInfo').submit(function(e) {
             event.preventDefault();
             let form = document.getElementById('changeInfo')
             const data = new FormData(form)
@@ -154,7 +154,7 @@
                 url: url,
                 data: data,
                 dataType: "json",
-                success: function (data) {
+                success: function(data) {
                     if (data.status == 1) {
                         AdminToastr.success(data.txt, 'Success')
                     } else {
@@ -164,7 +164,7 @@
             });
         })
         //UPDATE PASSWORD
-        $('#changePass').submit(function (e) {
+        $('#changePass').submit(function(e) {
             event.preventDefault();
             let form = document.getElementById('changePass')
             const data = new FormData(form)
@@ -179,7 +179,7 @@
                 url: url,
                 data: data,
                 dataType: "json",
-                success: function (data) {
+                success: function(data) {
                     if (data.status == 1) {
                         AdminToastr.success(data.txt, 'Success')
                         $('#changePass')[0].reset()
@@ -194,7 +194,7 @@
     function readURL(input) {
         if (input.files && input.files[0]) {
             var reader = new FileReader();
-            reader.onload = function (e) {
+            reader.onload = function(e) {
                 $('#imagePreview').css('background-image', 'url(' + e.target.result + ')');
                 $('#imagePreview').hide();
                 $('#imagePreview').fadeIn(650);
@@ -203,7 +203,7 @@
         }
     }
 
-    $("#imageUpload").change(function () {
+    $("#imageUpload").change(function() {
         // readURL(this);
 
         var fd = new FormData();
@@ -219,15 +219,18 @@
                 dataType: 'json',
                 contentType: false,
                 processData: false,
-                success: function (response) {
+                success: function(response) {
                     //   console.log(response)
                     if (response.status == 1) {
                         AdminToastr.success(response.txt, 'Success')
-                        // $('#imagePreview').css('background-image', 'url(<?//= base_url() ?>' + response.url.signup_image + ')');
-                        // $('.avatar-img').attr('src', '<?//= base_url() ?>' + response.url.signup_image);
+                        // $('#imagePreview').css('background-image', 'url(<? //= base_url() 
+                                                                            ?>' + response.url.signup_image + ')');
+                        // $('.avatar-img').attr('src', '<? //= base_url() 
+                                                            ?>' + response.url.signup_image);
                         location.reload()
                     } else {
-                        // $('#imagePreview').css('background-image', 'url(' + '<?//= get_image($userdata['signup_logo_image_path'], $userdata['signup_logo_image']) ?>' + ')');
+                        // $('#imagePreview').css('background-image', 'url(' + '<? //= get_image($userdata['signup_logo_image_path'], $userdata['signup_logo_image']) 
+                                                                                ?>' + ')');
                         AdminToastr.error(response.txt, 'Error')
 
                     }
@@ -237,5 +240,4 @@
             alert("Please select a file.");
         }
     });
-
 </script>

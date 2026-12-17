@@ -156,6 +156,7 @@ class Model_signup extends MY_Model
                 'list_data' => array(
                     '1' => 'Agent',
                     '2' => 'Customer',
+                    '3' => 'Admin',
                 ),
                 'attributes' => array(),
                 'js_rules' => 'required',

@@ -41,45 +41,100 @@ class Dashboard extends MY_Controller {
 		$this->load_view("index" , $data);
 	}
 
-    public function customer()
-{ 
-    $data['userData'] = $this->model_signup->find_by_pk($this->userid);
+    public function booking()
+    {
+        $data['userData'] = $this->model_signup->find_by_pk($this->userid);
 
-    // Get all customers belonging to this agent
-    $param['where']['customer_agent_id'] = $this->userid;
-    $data['customerData'] = $this->model_customer->find_all_active($param);
+        // // Get all customers belonging to this agent
+        $param['where']['booking_signup_type_id'] = $this->userid;
+        $data['bookingData'] = $this->model_booking->find_all_active($param);
 
-    // Gather all relevant customer IDs
-    $customerIds = array_column($data['customerData'], 'customer_id');
+        $paramUploads['where']['upload_booking_id'] = $data['bookingData']['booking_id'];
+        $data['uploadData'] = $this->model_upload->find_all_active($paramUploads);
 
-    // Filter uploads by customer IDs and category
-    $param01['where_in']['upload_customer_id'] = $customerIds;
-    $param01['where']['upload_category_id'] = 1;
-    $data['uploadData'] = $this->model_upload->find_all_active($param01);
+        // debug($data['uploadData'],1);
 
-    // debug($data['customerData'], 1);
-    $this->load_view("customer", $data);
-}
+        // // Get all customers belonging to this agent
+        // $param['where']['customer_agent_id'] = $this->userid;
+        // $data['customerData'] = $this->model_customer->find_all_active($param);
+
+        // // Gather all relevant customer IDs
+        // $customerIds = array_column($data['customerData'], 'customer_id');
+
+        // // Filter uploads by customer IDs and category
+        // $param01['where_in']['upload_customer_id'] = $customerIds;
+        // $param01['where']['upload_category_id'] = 1;
+        // $data['uploadData'] = $this->model_upload->find_all_active($param01);
+
+        // debug($data['customerData'], 1);
+        $this->load_view("booking", $data);
+    }
+
+    public function booking_detail($slug = "")
+    {
+        $slug = $this->uri->segment(3);
+
+        $param['where']['booking_unique_id'] = $slug;
+        $data['bookingData'] = $this->model_booking->find_one($param);
+
+
+        $paramUploads['where']['upload_booking_id'] = $data['bookingData']['booking_id'];
+        $data['uploadData'] = $this->model_upload->find_all_active($paramUploads);
+
+        foreach ($data['uploadData'] as &$upload) {
+            $downloadName = trim(isset($upload['file_title']) ? $upload['file_title'] : '');
+            if ($downloadName === '') {
+                $downloadName = trim(isset($upload['upload_name']) ? $upload['upload_name'] : '');
+            }
+
+            $fileExtension = pathinfo($upload['upload_file'], PATHINFO_EXTENSION);
+            if ($downloadName === '') {
+                $downloadName = pathinfo($upload['upload_file'], PATHINFO_FILENAME);
+            }
+            if ($fileExtension !== '' && strtolower(pathinfo($downloadName, PATHINFO_EXTENSION)) !== strtolower($fileExtension)) {
+                $downloadName .= '.' . $fileExtension;
+            }
+            $upload['download_name'] = $downloadName;
+        }
+        unset($upload);
+
+        // $data['loginData'] = $this->model_user->find_all_active();
+        // $data['meta_dat']['title'] = 'Brand | TC';
+        // $data['meta_dat']['title'] = $data['customerData']['customer_name'];
+
+        // debug($data['uploadData'], 1);
+
+        $this->load_view('booking_detail', $data);
+    }
 
 
     //Account profile page
     public function profile(){
+        //$model = $this->cuser_model;
+		//$this->add_script(array('innerstyle.css','font-awesome.min.css'));
+        // $param['fields'] = 'state_name';
+        // $data['state'] = $this->model_state->find_all_active($param);
+
+        // UNCOMMENT FROM DOWN HERE
+        // UNCOMMENT FROM DOWN HERE
+        // UNCOMMENT FROM DOWN HERE
+        // UNCOMMENT FROM DOWN HERE
+        // UNCOMMENT FROM DOWN HERE
+        // UNCOMMENT FROM DOWN HERE
+
         if($this->userid <= 0){
 			redirect(g('base_url').'login');
 		}
-		global $config;
-      
-        //$model = $this->cuser_model;
-		//$this->add_script(array('innerstyle.css','font-awesome.min.css'));
-		$data['userEmail'] = $this->session->userdata['userdata']['signup_email'];
+		global $config;		
+        
+        $data['userEmail'] = $this->session->userdata['userdata']['signup_email'];
 		$data['userdata'] = $this->model_signup->find_by_pk($this->userid);
-        // $param['fields'] = 'state_name';
-        // $data['state'] = $this->model_state->find_all_active($param);
         $data['logo'] = $this->model_logo->find_all_active();
 
       
-        // $this->load_view("profile",$data);
-        redirect(g('base_url'));
+        $this->load_view("profile",$data);
+        // debug($data,1);
+        // redirect(g('base_url'));
     }
 
     // Account info page

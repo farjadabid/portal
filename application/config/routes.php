@@ -77,6 +77,8 @@ $route['customer_detail/(:any)'] = 'home/customer_detail/$1';
 $route['agency_client/(:any)'] = 'home/agency_client/$1';
 // $route['miscellaneous/(:any)'] = 'home/miscellaneous/$1';
 
+$route['dashboard/booking_detail/(:any)'] = 'dashboard/booking_detail/$1';
+
 //////////stories////////
 $route['stories'] = 'stories/index';
 
@@ -88,6 +90,7 @@ $route['register'] = "user/register";
 $route['dashboard/addspotcheckout/(:any)'] = "dashboard/addspotcheckout/$1";
 
 $route['dashboard'] = "dashboard/profile";
+$route['dashboard/booking'] = "dashboard/booking";
 $route['dashboard/add-clans'] = "dashboard/add_clans";
 $route['dashboard/all-clans'] = "dashboard/all_clans";
 $route['dashboard/addclass/(:any)'] = 'dashboard/addclass/$1';
