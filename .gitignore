@@ -1,7 +1,7 @@
 application/logs/
 .vscode/
-.htaccess
-assets/
+# .htaccess
+# assets/
 
 .env
 .env.*
@@ -11,7 +11,7 @@ assets/
 /node_modules/
 
 /application/controllers/admin/Upload_backup
-/db/data_keeper-backup-13-jan.sql
-/live_db/db.sql
+# /db/data_keeper-backup-13-jan.sql
+# /live_db/db.sql
 
 *.sql
