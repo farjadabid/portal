@@ -1,0 +1,195 @@
+<? global $config;
+$model_heads = explode(",", $dt_params['dt_headings']);
+?>
+<style>
+    td, th{text-align: center;}
+</style>
+<div class="row">
+    <div class="col-md-12">
+        <!-- BEGIN VALIDATION STATES-->
+        <div class="tabbable tabbable-custom boxless tabbable-reversed">
+            <ul class="nav nav-tabs">
+                <li class="active">
+                    <a href="#tab_0" data-toggle="tab">
+                        Detail </a>
+                </li>
+                <? if ($form_data) { ?>
+                    <li class="">
+                        <a href="#tab_1" data-toggle="tab">
+                            Change Password </a>
+                    </li>
+                <? } ?>
+
+                <li class="">
+                    <a href="#tab_2" data-toggle="tab">
+                        User Order Details </a>
+                </li>
+            </ul>
+            <div class="tab-content">
+                <div class="tab-pane active" id="tab_0">
+                    <div class="portlet box green">
+                        <div class="portlet-title">
+                            <div class="caption">
+                                <i class="fa fa-user-circle-o"></i><?= humanize($class_name) ?>
+                                <small>Add Details to <?= humanize($class_name) ?></small>
+                            </div>
+                            <div class="tools">
+                                <a href="javascript:;" class="collapse">
+                                </a>
+                                <a href="javascript:;" class="reload">
+                                </a>
+                            </div>
+                        </div>
+                        <div class="portlet-body form">
+                            <!-- BEGIN FORM-->
+                            <? $this->load->view("admin/widget/form_generator"); ?>
+
+                            <!-- END FORM-->
+                        </div>
+                        <!-- END VALIDATION STATES-->
+                    </div>
+                </div>
+                <?
+                // Images only in edit mode.
+                if ($form_data) {
+                    ?>
+                    <div class="tab-pane" id="tab_1">
+                        <div class="portlet box green">
+                            <div class="portlet-title">
+                                <div class="caption">
+                                    <i class="fa fa-user-circle-o"></i><?= humanize($class_name) ?>
+                                    <small>Change Password</small>
+
+                                </div>
+                                <div class="tools">
+                                    <a href="javascript:;" class="collapse">
+                                    </a>
+                                    <a href="javascript:;" class="reload">
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="portlet-body form">
+                                <!-- BEGIN FORM-->
+                                <? $this->load->view("admin/widget/change_password");?>
+                                <!-- END FORM-->
+                            </div>
+                            <!-- END VALIDATION STATES-->
+                        </div>
+                    </div>
+
+                    <div class="tab-pane" id="tab_2">
+                        <div class="portlet box green">
+                            <div class="portlet-title">
+                                <div class="caption">
+                                    <i class="fa fa-user-circle-o"></i>Order Details
+                                    <small></small>
+
+                                </div>
+                                <div class="tools">
+                                    <a href="javascript:;" class="collapse">
+                                    </a>
+                                    <a href="javascript:;" class="reload">
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="portlet-body">
+                            <div class="table-responsive">
+                        <!--<table class="table table-hover table-bordered table-striped">-->
+                        <table class="table table-bordered table-custom">
+                            <h4>Order Details</h4>
+                            <?
+                            if (array_filled($orders)) {?>
+                            <thead>
+                            <tr>
+                                <th>Order#</th>
+                                <th>Order Date</th>
+                                <th>Total</th>
+                                <th>Merchant</th>
+                                <th>Order Status</th>
+                                <th>Order Tracking Number</th>
+                                <th>View Detail</th>
+                            </tr>
+                            </thead>
+                            <?}?>
+                            <tbody>
+                            <?php
+
+                            // / debug($orders);exit;
+                            if (array_filled($orders)) {
+                                foreach ($orders as $key => $value) {
+                                ?>
+                                <tr>
+                                    <td><?=$value['order_id']?></td>
+                                    <td>
+                                        <?=date('d M Y',strtotime($value['order_createdon']))?>
+                                    </td>
+                                    <td>
+                                        <?=price($value['order_amount']);?>
+                                    </td>
+                                    <td>
+                                        <?=(empty($value['order_merchant']) ? '-' : $value['order_merchant'])?>
+                                    </td>
+                                    <td>
+                                        <?php
+                                        if($value['order_payment_status'] == 1){ ?>
+                                            <span class="label label-order-completed">Completed</span>
+
+                                        <?php } elseif($value['order_payment_status'] == 2){?>
+                                            <span class="label label-order-pending">Pending</span>
+                                        <?php } elseif($value['order_payment_status'] == 3){ ?>
+                                            <span class="label label-order-processing">Processing</span>
+                                        <?php } elseif($value['order_payment_status'] == 4){ ?>
+                                            <span class="label label-order-dispatched">Dispatched</span>
+                                        <?php } elseif($value['order_payment_status'] == 5){ ?>
+                                            <span class="label label-order-hold">Hold</span>
+                                        <?php } elseif($value['order_payment_status'] == 6){?>
+                                            <span class="label label-order-cancelled">Cancelled</span>
+                                        <?php } elseif($value['order_payment_status'] == 7){?>
+                                            <span class="label label-order-declined">Card Declined</span>
+                                        <?php } elseif($value['order_payment_status'] == 8){?>
+                                            <span class="label label-order-refunded">Refunded</span><?}?>
+                                    </td>
+                                    <td>
+                                        <?=(empty($value['order_tracking_number']) ? '--' : $value['order_tracking_number'])?>
+                                    </td>
+                                    <td>
+                                        <a style="line-height: 0.8;" href="<?=base_url()?>admin/order/detail/<?=$value['order_id']?>" data-invoiceID="<?=$value['order_id']?>" target="_blank" class="popupInvoice btn btn-info view-btn" >View</a>
+                                    </td>
+                                </tr>
+                                <?php
+                                }
+                            }
+                            else{ ?>
+                                
+                                    <h6 style="text-align: center; margin-top:80px;">No Order Found !</h6>
+                                
+                            <?php
+                            }
+
+                            ?>
+
+                            </tbody>
+                        </table>
+                    </div>
+                            </div>
+                            <!-- END VALIDATION STATES-->
+                        </div>
+                    </div>
+                <? } ?>
+            </div>
+        </div>
+
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        Metronic.init(); // init metronic core components
+        QuickSidebar.init(); // init quick sidebar
+        Demo.init(); // init demo features
+        UIAlertDialogApi.init(); //UI Alert API
+        <?if(isset($error))
+            echo "AdminToastr.error('".str_replace("\n","",validation_errors('<div>', '</div></br>'))."');";
+        ?>
+    });
+</script>
+
