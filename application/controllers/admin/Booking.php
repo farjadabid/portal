@@ -6,7 +6,7 @@ class Booking extends MY_Controller
 {
 
     /**
-     * customer page
+     * booking page
      *
      * @package		TKD
      * @author		Babar Hussaini
@@ -57,7 +57,7 @@ class Booking extends MY_Controller
 
         $post_data = $this->input->post(NULL, false);
         if (!empty($post_data) && empty($post_data['booking_unique_id'])) {
-            $post_data['booking_unique_id'] = 'CID-' . strtoupper(substr(md5(uniqid(mt_rand(), true)), 0, 10));
+            $post_data['booking_unique_id'] = 'BID-' . strtoupper(substr(md5(uniqid(mt_rand(), true)), 0, 10));
         }
         $_POST = $post_data;
     }

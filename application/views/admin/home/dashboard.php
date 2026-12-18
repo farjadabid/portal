@@ -26,7 +26,7 @@
 
 <div class="row">
     <div class="dashboard_search_bar">
-        <input type="text" id="searchInput" name="search" placeholder="🔍 Search customers..." autocomplete="off">
+        <input type="text" id="searchInput" name="search" placeholder="🔍 Search bookings..." autocomplete="off">
         <div class="loading-spinner" id="loadingSpinner" style="display:none;"></div>
         <!-- <span class="search-icon">🔍</span> -->
         <div id="searchResults"></div>
@@ -38,7 +38,7 @@
         <table class="table table-sm align-middle">
             <thead class="table-light">
                 <tr>
-                    <th scope="col">Customer Name</th>
+                    <th scope="col">Booking Name</th>
                     <th scope="col">Hotel Name</th>
                     <th scope="col">Check-in Date</th>
                     <th scope="col">Check-out Date</th>
@@ -331,7 +331,7 @@ if (array_filled($order_history)) {
 
         spinner.style.display = 'block';
 
-        fetch("<?= base_url('admin/customer_single/search_customers'); ?>", {
+        fetch("<?= base_url('admin/booking_single/search_bookings'); ?>", {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -343,16 +343,15 @@ if (array_filled($order_history)) {
                 resultContainer.innerHTML = '';
                 spinner.style.display = 'none';
 
-                data.forEach((customer, index) => {
+                data.forEach((booking, index) => {
                     let card = document.createElement('a'); // now using <a> as the wrapper
-                    // card.href = "</?= base_url() ?>admin/customer_single/detail/" + customer.customer_unique_id;
-                    card.href = "<?= base_url() ?>admin/customer/add/" + customer.customer_id;
+                    card.href = "<?= base_url() ?>admin/booking/add/" + booking.booking_id;
                     card.target = "_blank";
                     card.className = 'result-card fade-item';
 
                     card.innerHTML = `
   <div class="card-content">
-    <p>${customer.customer_name}</p>
+    <p>${booking.booking_name}</p>
   </div>
 `;
 

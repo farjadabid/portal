@@ -55,6 +55,12 @@ $menu_links = array(
         //     array("link"=>"customer","title"=>"Manage Customers", "icon"=>"speech"),
         // ),
     ),
+
+    array("title" => "Services", "icon" => "fa fa-user", "service" => "booking", "link"=>"service"
+        // "additionals" => array(
+        //     array("link"=>"customer","title"=>"Manage Customers", "icon"=>"speech"),
+        // ),
+    ),
     
     array("title" => "Vendors", "icon" => "fa fa-calendar", "action" => "vendor",
         "additionals" => array(

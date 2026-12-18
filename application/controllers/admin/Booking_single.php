@@ -2,7 +2,7 @@
 
 
 
-class Customer_single extends MY_Controller
+class Booking_single extends MY_Controller
 {
 
 
@@ -109,39 +109,29 @@ class Customer_single extends MY_Controller
 		$this->load_view("detail", $data);
 	}
 
-	public function search_customers()
-	{
+    public function search_bookings()
+    {
+        // Remove layout dependencies since this won't load a full view
+        $keyword = trim($this->input->post('search'));
 
-		// $this->layout_data['additional_tools'] = array(
-		// 	"jquery-ui",
-		// 	"bootstrap",
-		// 	"bootstrap-hover-dropdown",
-		// 	"jquery-slimscroll",
-		// 	"boots",
-		// 	"font-awesome",
-		// 	"simple-line-icons",
-		// );
+        if (!empty($keyword)) {
+            $bookings = $this->model_booking->search_by_name($keyword);
 
-		$keyword = trim($this->input->post('search'));
+            // Optional: Limit fields to prevent unnecessary data exposure
+            $result = [];
+            foreach ($bookings as $booking) {
+                $result[] = [
+                    'booking_name' => $booking['booking_name'],
+                    'booking_id' => $booking['booking_id'],
+                    'booking_unique_id' => $booking['booking_unique_id']
+                ];
+            }
 
-		if (!empty($keyword)) {
-			$customers = $this->model_customer->search_by_name($keyword);
-
-			// Optional: Limit fields to prevent unnecessary data exposure
-			$result = [];
-			foreach ($customers as $customer) {
-				$result[] = [
-					'customer_name' => $customer['customer_name'],
-					'customer_id' => $customer['customer_id'],
-					'customer_unique_id' => $customer['customer_unique_id']
-				];
-			}
-
-			echo json_encode($result);
-		} else {
-			echo json_encode([]); // Return empty array for empty input
-		}
-	}
+            echo json_encode($result);
+        } else {
+            echo json_encode([]); // Return empty array for empty input
+        }
+    }
 
 	
 }

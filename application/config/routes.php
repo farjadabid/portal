@@ -57,7 +57,7 @@ $route['admin/(:any)'] = "admin/$1";
 $route['404'] = 'home/page_not_found';
 $route['contact_us'] = 'home/contact_us';
 $route['vendor'] = 'home/vendor';
-$route['all_customer'] = 'home/all_customer';
+$route['all_booking'] = 'home/all_booking';
 
 $route['all_voucher'] = 'home/all_voucher';
 $route['voucher_detail/(:any)'] = 'home/voucher_detail/$1';

@@ -17,27 +17,40 @@ class Home extends MY_Controller
     public function index()
     {
 
-        if ($this->userid > 0) {
+        $data['serviceData'] = $this->model_service->find_all_active();
+        $data['bookingData'] = $this->model_booking->find_all_active();
 
-            // debug($data['customerData'], 1);
+        $data['userData'] = $this->model_signup->find_by_pk($this->userid);
 
-            redirect(g('base_url') . 'dashboard');
+        if ($data['userData']['signup_type'] == 3) { // Admin user
+            // Get all bookings
+            $this->load_view("index", $data);
         } else {
-            redirect(g('base_url') . 'login');
+            redirect(g('base_url') . 'dashboard');
         }
+
+        // if ($this->userid > 0) {
+        //     redirect(g('base_url') . 'dashboard');
+        // } else {
+        //     redirect(g('base_url') . 'login');
+        // }
+
+        debug($data['serviceData'], 1);
 
         $this->load_view("index", $data);
     }
 
-    public function all_customer()
+
+
+    public function all_booking()
     {
 
         if ($this->userid > 0) {
 
-            $data['customerData'] = $this->model_customer->find_all_active();
+            $data['bookingData'] = $this->model_booking->find_all_active();
 
-            usort($data['customerData'], function ($a, $b) {
-                return strcmp(strtolower($a['customer_name']), strtolower($b['customer_name']));
+            usort($data['bookingData'], function ($a, $b) {
+                return strcmp(strtolower($a['booking_name']), strtolower($b['booking_name']));
             });
 
             $data['uploadsData'] = $this->model_upload->find_all_active();
@@ -55,7 +68,7 @@ class Home extends MY_Controller
 
             // debug($data['customerData'], 1);
 
-            $this->load_view("all_customer", $data);
+            $this->load_view("all_booking", $data);
         } else {
             redirect(g('base_url') . '404');
         }

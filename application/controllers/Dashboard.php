@@ -43,16 +43,30 @@ class Dashboard extends MY_Controller {
 
     public function booking()
     {
+
         $data['userData'] = $this->model_signup->find_by_pk($this->userid);
 
+        if ($data['userData']['signup_type'] == 3) { // Admin user
+            // Get all bookings
+            $data['bookingData'] = $this->model_booking->find_all_active();
+        } else {
+            // Get all customers belonging to this agent
+            $param['where']['booking_signup_type_id'] = $this->userid;
+            $data['bookingData'] = $this->model_booking->find_all_active($param);
+        }
+
+        // ------------------------------
+
+        // $data['userData'] = $this->model_signup->find_by_pk($this->userid);
+
         // // Get all customers belonging to this agent
-        $param['where']['booking_signup_type_id'] = $this->userid;
-        $data['bookingData'] = $this->model_booking->find_all_active($param);
+        // $param['where']['booking_signup_type_id'] = $this->userid;
+        // $data['bookingData'] = $this->model_booking->find_all_active($param);
 
         $paramUploads['where']['upload_booking_id'] = $data['bookingData']['booking_id'];
         $data['uploadData'] = $this->model_upload->find_all_active($paramUploads);
 
-        // debug($data['uploadData'],1);
+        // debug($data['userData'],1);
 
         // // Get all customers belonging to this agent
         // $param['where']['customer_agent_id'] = $this->userid;
@@ -66,7 +80,7 @@ class Dashboard extends MY_Controller {
         // $param01['where']['upload_category_id'] = 1;
         // $data['uploadData'] = $this->model_upload->find_all_active($param01);
 
-        // debug($data['customerData'], 1);
+        // debug($data['userData'], 1);
         $this->load_view("booking", $data);
     }
 
@@ -98,13 +112,18 @@ class Dashboard extends MY_Controller {
         }
         unset($upload);
 
-        // $data['loginData'] = $this->model_user->find_all_active();
+        $data['userData'] = $this->model_signup->find_by_pk($this->userid);
+
+        // // Get all customers belonging to this agent
+        $param['where']['booking_signup_type_id'] = $this->userid;
+        $data['bookingData2'] = $this->model_booking->find_all_active($param);
+
         // $data['meta_dat']['title'] = 'Brand | TC';
         // $data['meta_dat']['title'] = $data['customerData']['customer_name'];
-
-        // debug($data['uploadData'], 1);
-
+        // debug($data['userData'], 1);
+        
         $this->load_view('booking_detail', $data);
+
     }
 
 

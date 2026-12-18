@@ -14225,6 +14225,11 @@ span.small.ms-1 {
     border-radius: 10px;
 }
 
+.dashboard_single_file .file_buttons a.edit_file {
+    background: #000;
+    color: white;
+}
+
 .dashboard_single_file .file_buttons a.view_file {
     background: green;
     color: white;

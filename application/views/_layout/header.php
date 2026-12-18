@@ -13,12 +13,15 @@
                     <div class="col-lg-12 d-md-block">
                         <ul id="menu">
                             <li class="active"><a href="<?= base_url() ?>">Active Clients</a></li>
-                            <li class="active"><a href="<?= base_url() ?>all_customer">All Clients</a></li>
-                            <li><a href="<?= base_url() . 'admin/customer/add/' ?>" target="_blank">Add New Client</a></li>
+                            <li class="active"><a href="<?= base_url() ?>all_booking">All Bookings</a></li>
+                            <li><a href="<?= base_url() . 'admin/booking/add/' ?>" target="_blank">Add New Booking</a></li>
                             <li><a href="<?= base_url() ?>vendor">Vendors</a></li>                            
-                            <!-- </? if ($this->userid > 0) : ?>
-                                <li><a href="</?= base_url() ?>logout" class="logout_btn">Logout<i class="fa-solid fa-arrow-right" style="color: #fff;"></i></a></li>
-                            </? endif; ?> -->
+                            <? if ($this->userid > 0) : ?>
+                                <li><a href="<?= base_url() ?>logout" class="logout_btn">Logout<i class="fa-solid fa-arrow-right" style="color: #fff;"></i></a></li>
+                            <? endif; ?>
+                            <? if ($userData['signup_type'] == 3) : ?> <!-- Admin user -->
+                                    ADMIN
+                            <? endif ; ?>
                         </ul>
                     </div>
                 </div>
