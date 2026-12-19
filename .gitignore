@@ -1,0 +1,18 @@
+application/logs/
+.vscode/
+.htaccess
+.git/
+
+.env
+.env.*
+!.env.example
+
+/vendor/
+/node_modules/
+
+/application/controllers/admin/Upload_backup
+# /db/data_keeper-backup-13-jan.sql
+# /live_db/db.sql
+
+*.sql
+portal.zip

@@ -1,0 +1,170 @@
+@media only screen and (min-width: 1366px) and (max-width: 1920px) {}
+
+@media only screen and (min-width: 1200px) and (max-width: 1399px) {}
+
+@media only screen and (min-width: 992px) and (max-width: 1199px) {}
+
+@media only screen and (min-width: 768px) and (max-width: 991px) {}
+
+@media only screen and (min-width: 520px) and (max-width: 767px) {}
+
+@media only screen and (min-width: 0px) and (max-width: 519px) {
+  header ul#menu {
+    flex-wrap: wrap;
+  }
+  .customer_list form {
+    display: flex;
+    flex-direction: column;
+  }
+  .customer_list form input[type=text] {
+    margin: 0 auto;
+    width: 90%;
+  }
+  .customer_list form button {
+    width: 50%;
+    margin: 0 auto;
+    margin-top: 20px;
+  }
+}
+
+/* @media only screen and (min-width: 0px) and (max-width: 299px) {
+  header ul#menu {
+    flex-wrap: wrap;
+  }
+} */
+
+/* @media only screen and (max-width:1400px) {
+  #myBtnContainer {
+    margin: 4px 0 15px 0;
+    letter-spacing: 3px;
+  }
+
+}
+
+@media only screen and (max-width:1200px) {
+  #myBtnContainer button.btn.active:after {
+    height: 9px;
+    bottom: -5px;
+  }
+
+  .faq-bn {
+    background-size: 100% 100%;
+    height: 360px;
+  }
+}
+
+@media only screen and (max-width:1050px) {
+  #myBtnContainer button {
+    font-size: 15px;
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+  }
+}
+
+@media only screen and (max-width:992px) {
+  .home-sec .row {
+    justify-content: center;
+  }
+
+  .brand-logo {
+    margin-top: 10px;
+  }
+
+  .lit-inner h4 {
+    font-size: 16px;
+  }
+
+  .lit-inner i {
+    font-size: 30px;
+  }
+
+  .brd-box a {
+    padding: 25px 0;
+  }
+
+  #myBtnContainer button {
+    width: 49%;
+    margin: 6px 0;
+  }
+
+  #myBtnContainer {
+    text-align: center;
+  }
+}
+
+@media only screen and (max-width:850px) {
+  .brd-box {
+    margin-top: 20px;
+  }
+
+}
+
+@media only screen and (max-width:767px) {
+  #myUL li span {
+    font-size: 15px;
+  }
+
+  .faq-header {
+    padding: 0 0px 10px 0;
+  }
+}
+
+@media only screen and (max-width:570px) {
+  #myUL li span {
+    font-size: 14px;
+  }
+
+  .accordion-thumb::before {
+    margin-right: 8px;
+  }
+
+  .faq-header {
+    padding: 0 0px 10px 0;
+  }
+}
+
+@media (min-width:320px) and (max-width:480px) {
+  .storeBox_title h2 {
+    font-size: 35px;
+  }
+
+  .lit-ot {
+    margin: 10px 0;
+  }
+
+  .brd-box a {
+    padding: 20px 0;
+  }
+
+  #myBtnContainer button {
+    width: 100%;
+  }
+
+  .accordion-thumb::before {
+    margin-right: 6px;
+    margin-left: 3px;
+    height: 6px;
+    width: 6px;
+  }
+
+  .em-acod {
+    padding: 20px 10px;
+  }
+
+  #myUL li span {
+    font-weight: 500;
+  }
+
+  .faq-header {
+    padding: 0 0px 10px 0;
+  }
+
+  .faq-bn {
+    height: 210px;
+    margin-bottom: 0px;
+  }
+
+  ul#menu {
+    flex-wrap: wrap;
+  }
+
+} */
