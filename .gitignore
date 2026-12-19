@@ -1,6 +1,7 @@
 application/logs/
 .vscode/
 .htaccess
+assets/
 .git/
 
 .env
@@ -12,7 +13,7 @@ application/logs/
 
 /application/controllers/admin/Upload_backup
 # /db/data_keeper-backup-13-jan.sql
-# /live_db/db.sql
+/live_db/db.sql
 
-*.sql
+# *.sql
 portal.zip
